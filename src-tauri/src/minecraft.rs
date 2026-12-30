@@ -10,6 +10,7 @@ use sysinfo::System;
 use tauri::{AppHandle, Emitter};
 
 static RUNNING_PID: Mutex<Option<u32>> = Mutex::new(None);
+static DISCORD_PIPE: Mutex<Option<fs::File>> = Mutex::new(None);
 
 fn write_nbt_string(buf: &mut Vec<u8>, s: &str) {
     let bytes = s.as_bytes();
@@ -153,6 +154,9 @@ pub fn set_discord_presence(details: &str, state: &str) -> Result<(), String> {
     a_pkt.extend_from_slice(&(activity.len() as u32).to_le_bytes());
     a_pkt.extend_from_slice(activity.as_bytes());
     pipe.write_all(&a_pkt).map_err(|e| e.to_string())?;
+    if let Ok(mut guard) = DISCORD_PIPE.lock() {
+        *guard = Some(pipe);
+    }
     Ok(())
 }
 

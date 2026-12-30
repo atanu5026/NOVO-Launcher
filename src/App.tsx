@@ -39,6 +39,15 @@ const COSMETICS = [
   { id: "bandana-hzn", name: "Horizon Visor", category: "Hat", enabled: true },
 ];
 
+const FEATURED_VERSIONS = [
+  { id: "26.4", title: "Deep Freeze", bg: "linear-gradient(135deg, #061a3a 0%, #0ea5e9 55%, #020617 100%)" },
+  { id: "26.3", title: "Wilderness Bound", bg: "linear-gradient(135deg, #1c1008 0%, #b45309 50%, #020617 100%)" },
+  { id: "26.2", title: "Chaos Cubed", bg: "linear-gradient(135deg, #0c2d48 0%, #38bdf8 50%, #7c2d12 100%)" },
+  { id: "26.1", title: "Tiny Takeover", bg: "linear-gradient(135deg, #14532d 0%, #ec4899 55%, #020617 100%)" },
+  { id: "1.21", title: "Tricky Trials", bg: "linear-gradient(135deg, #431407 0%, #0f766e 55%, #020617 100%)" },
+  { id: "1.8", title: "The Bountiful Update", bg: "linear-gradient(135deg, #082f49 0%, #06b6d4 55%, #020617 100%)" },
+];
+
 const NOVO_MODS = [
   { id: "fps-boost", name: "NOVO FPS Engine", desc: "Chunk & entity culling + memory optimizer", enabled: true },
   { id: "toggle-sprint", name: "ToggleSprint / Sneak", desc: "Persistent sprint state with HUD indicator", enabled: true },
@@ -79,13 +88,19 @@ export default function App() {
   } | null>(null);
   const [copiedIp, setCopiedIp] = useState(false);
   const [mcVersions, setMcVersions] = useState<string[]>([
+    "26.4",
+    "26.3",
+    "26.2",
+    "26.1",
     "1.21.11",
     "1.21.4",
     "1.21.1",
+    "1.21",
     "1.20.4",
     "1.20.3",
     "1.20.2",
     "1.20.1",
+    "1.8",
   ]);
 
   const [fcMods, setFcMods] = useState(() => {
@@ -141,7 +156,9 @@ export default function App() {
       }
       api.getVersions().then((vs) => {
         const releases = vs.filter((v) => v.type === "release").map((v) => v.id);
-        if (releases.length > 0) setMcVersions(releases);
+        const featured = FEATURED_VERSIONS.map((f) => f.id);
+        const merged = Array.from(new Set([...featured, ...releases, "1.21.1", "1.20.1"]));
+        if (merged.length > 0) setMcVersions(merged);
       }).catch(() => {});
     })();
 
@@ -663,6 +680,29 @@ export default function App() {
                 </div>
               )}
 
+              <div className="grid grid-cols-3 gap-3">
+                {FEATURED_VERSIONS.map((fv) => (
+                  <div
+                    key={fv.id}
+                    onClick={() => {
+                      setNewInstVer(fv.id);
+                      setNewInstName(`NOVO ${fv.title}`);
+                      setShowNewInst(true);
+                    }}
+                    style={{ background: fv.bg }}
+                    className="glass-card-interactive h-28 p-4 flex flex-col justify-end cursor-pointer relative overflow-hidden"
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none" />
+                    <div className="relative z-10">
+                      <div className="font-display text-lg font-extrabold text-white leading-tight">
+                        {fv.id}
+                      </div>
+                      <div className="text-xs text-sky-200/90 font-medium">{fv.title}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
               <div className="grid grid-cols-2 gap-4">
                 {profiles.map((p) => (
                   <div key={p.id} className="glass-card-interactive p-4 flex flex-col justify-between gap-4">
@@ -1003,6 +1043,29 @@ export default function App() {
                 >
                   DISCORD LOGIN
                 </button>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3">
+                {FEATURED_VERSIONS.map((fv) => (
+                  <div
+                    key={fv.id}
+                    onClick={() => {
+                      setNewInstVer(fv.id);
+                      setNewInstName(`NOVO ${fv.title}`);
+                      setShowNewInst(true);
+                    }}
+                    style={{ background: fv.bg }}
+                    className="glass-card-interactive h-28 p-4 flex flex-col justify-end cursor-pointer relative overflow-hidden"
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none" />
+                    <div className="relative z-10">
+                      <div className="font-display text-lg font-extrabold text-white leading-tight">
+                        {fv.id}
+                      </div>
+                      <div className="text-xs text-sky-200/90 font-medium">{fv.title}</div>
+                    </div>
+                  </div>
+                ))}
               </div>
 
               <div className="grid grid-cols-2 gap-4">
