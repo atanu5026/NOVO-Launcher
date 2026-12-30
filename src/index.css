@@ -1,0 +1,270 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-deep: #000000;
+  --bg-navy: #02050a;
+  --glass-bg: rgba(4, 7, 14, 0.84);
+  --glass-bg-hover: rgba(6, 12, 24, 0.92);
+  --glass-border: rgba(0, 212, 255, 0.28);
+  --glass-border-bright: rgba(0, 212, 255, 0.75);
+  --accent-blue: #00aaff;
+  --accent-cyan: #00d4ff;
+  --accent-ice: #7ee8ff;
+  --text-primary: #f0faff;
+  --text-muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-primary);
+}
+
+.font-display {
+  font-family: "Orbitron", sans-serif;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", monospace;
+}
+
+@keyframes novoEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Main App Shell */
+.novo-shell {
+  width: 100%;
+  height: 100%;
+  animation: novoEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(0, 212, 255, 0.16) 0%, transparent 40%),
+    radial-gradient(circle at 88% 82%, rgba(0, 170, 255, 0.14) 0%, transparent 42%),
+    #000000;
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  border: 1px solid rgba(0, 212, 255, 0.45);
+  border-radius: 0px;
+  box-shadow:
+    0 0 48px rgba(14, 165, 233, 0.22),
+    inset 0 1px 0 rgba(125, 211, 252, 0.18);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle animated grid overlay */
+.novo-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+  background-size: 36px 36px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Sharp Boxy Glassmorphism */
+.glass-box {
+  background: linear-gradient(145deg, rgba(8, 22, 52, 0.78) 0%, rgba(4, 11, 28, 0.88) 100%);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 0px;
+  box-shadow:
+    0 12px 40px rgba(2, 6, 23, 0.65),
+    inset 0 1px 0 rgba(125, 211, 252, 0.14);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-box:hover {
+  background: linear-gradient(145deg, rgba(11, 28, 66, 0.86) 0%, rgba(6, 16, 38, 0.92) 100%);
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow:
+    0 14px 44px rgba(14, 165, 233, 0.2),
+    inset 0 1px 0 rgba(125, 211, 252, 0.22);
+}
+
+.glass-card-interactive {
+  background: linear-gradient(160deg, rgba(10, 25, 58, 0.72) 0%, rgba(5, 13, 32, 0.84) 100%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 0px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.glass-card-interactive:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(160deg, rgba(14, 34, 78, 0.88) 0%, rgba(7, 18, 44, 0.94) 100%);
+  border-color: rgba(56, 189, 248, 0.75);
+  box-shadow:
+    0 0 26px rgba(56, 189, 248, 0.26),
+    inset 0 0 14px rgba(56, 189, 248, 0.08);
+}
+
+/* Glowing Primary Launch Button */
+.btn-launch {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 50%, #38bdf8 100%);
+  border: 1px solid #7dd3fc;
+  border-radius: 2px;
+  color: #020617;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  box-shadow:
+    0 0 24px rgba(14, 165, 233, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.btn-launch::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+}
+
+.btn-launch:hover::before {
+  left: 140%;
+}
+
+.btn-launch:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow:
+    0 0 36px rgba(56, 189, 248, 0.78),
+    0 0 12px rgba(125, 211, 252, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.btn-launch:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* Secondary Sharp Glass Button */
+.btn-glass {
+  background: rgba(14, 165, 233, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  border-radius: 2px;
+  color: #bae6fd;
+  transition: all 0.18s ease;
+  cursor: pointer;
+}
+
+.btn-glass:hover {
+  background: rgba(14, 165, 233, 0.24);
+  border-color: #38bdf8;
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.32);
+}
+
+/* Sidebar Nav Item */
+.nav-item {
+  position: relative;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
+  cursor: pointer;
+}
+
+.nav-item:hover {
+  background: rgba(56, 189, 248, 0.1);
+  border-color: rgba(56, 189, 248, 0.25);
+  color: #e0f2fe;
+}
+
+.nav-item.active {
+  background: linear-gradient(90deg, rgba(14, 165, 233, 0.24) 0%, rgba(14, 165, 233, 0.05) 100%);
+  border-color: rgba(56, 189, 248, 0.48);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(14, 165, 233, 0.2);
+}
+
+.nav-item.active::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 4px;
+  bottom: 4px;
+  width: 3px;
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(2, 6, 23, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.3);
+  border-radius: 1px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.65);
+}
+
+/* Input fields */
+.novo-input {
+  background: rgba(2, 8, 23, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 2px;
+  color: #f0f9ff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.novo-input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.28);
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.75;
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.9);
+  }
+}
+
+.status-dot-glow {
+  animation: pulseGlow 2.2s infinite ease-in-out;
+}
