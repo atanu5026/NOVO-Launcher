@@ -1045,29 +1045,6 @@ export default function App() {
                 </button>
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
-                {FEATURED_VERSIONS.map((fv) => (
-                  <div
-                    key={fv.id}
-                    onClick={() => {
-                      setNewInstVer(fv.id);
-                      setNewInstName(`NOVO ${fv.title}`);
-                      setShowNewInst(true);
-                    }}
-                    style={{ background: fv.bg }}
-                    className="glass-card-interactive h-28 p-4 flex flex-col justify-end cursor-pointer relative overflow-hidden"
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none" />
-                    <div className="relative z-10">
-                      <div className="font-display text-lg font-extrabold text-white leading-tight">
-                        {fv.id}
-                      </div>
-                      <div className="text-xs text-sky-200/90 font-medium">{fv.title}</div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
               <div className="grid grid-cols-2 gap-4">
                 {accounts.map((acc) => (
                   <div
